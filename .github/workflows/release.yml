@@ -25,6 +25,7 @@ jobs:
           cat > API_KEYS <<EOF2
           APP_ID = ${API_ID}
           APP_HASH = "${API_HASH}"
+          MAPS_V2_API = ""
           SIGNING_KEY_PASSWORD = ${CERT_KEY}
           SIGNING_KEY_ALIAS = ${CERT_KEY}
           SIGNING_KEY_STORE_PASSWORD = ${CERT_KEY}
