@@ -77,7 +77,7 @@ public class MemberRequestCell extends FrameLayout {
         dismissButton.setMaxLines(1);
         dismissButton.setPadding(btnPadding, 0, btnPadding, 0);
         dismissButton.setText(LocaleController.getString("Dismiss", R.string.Dismiss));
-        dismissButton.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText));
+        dismissButton.setTextColor(0xff00c8ff);
         dismissButton.setTextSize(14);
         dismissButton.setTypeface(AndroidUtilities.getTypeface("fonts/rmedium.ttf"));
         dismissButton.setOnClickListener(v -> {

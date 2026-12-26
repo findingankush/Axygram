@@ -333,7 +333,7 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
         floatingButtonContainer.setBackground(drawable);
 
         bottomSkipButton = new TextView(context);
-        bottomSkipButton.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText2));
+        bottomSkipButton.setTextColor(0xff00c8ff);
         bottomSkipButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
         bottomSkipButton.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
         bottomSkipButton.setVisibility(View.GONE);
@@ -1005,7 +1005,7 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
                 descriptionText.setVisibility(View.VISIBLE);
                 actionBar.getTitleTextView().setAlpha(0.0f);
                 descriptionText2.setText(LocaleController.getString("ForgotPassword", R.string.ForgotPassword));
-                descriptionText2.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText2));
+                descriptionText2.setTextColor(0xff00c8ff);
                 outlineTextFirstRow.setText(LocaleController.getString(R.string.LoginPassword));
                 editTextFirstRow.setContentDescription(LocaleController.getString(R.string.LoginPassword));
                 editTextFirstRow.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);

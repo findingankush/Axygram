@@ -847,7 +847,7 @@ public class PeopleNearbyActivity extends BaseFragment implements NotificationCe
             progressView.setSize(AndroidUtilities.dp(14));
             progressView.setStrokeWidth(2);
             progressView.setAlpha(0.0f);
-            progressView.setProgressColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader));
+            progressView.setProgressColor(0xff00c8ff);
             addView(progressView, LayoutHelper.createFrame(50, 40, Gravity.TOP | (LocaleController.isRTL ? Gravity.LEFT : Gravity.RIGHT), LocaleController.isRTL ? 2 : 0, 3, LocaleController.isRTL ? 0 : 2, 0));
         }
     }

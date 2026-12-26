@@ -1066,14 +1066,14 @@ public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
             textView = new AnimatedTextView(context, true, true, false);
             textView.setTextSize(dp(15));
             textView.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
-            textView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader));
+            textView.setTextColor(0xff00c8ff);
             textView.setGravity(LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT);
             addView(textView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 20, (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.BOTTOM, 21, 15, 21, 2));
 
             actionTextView = new AnimatedTextView(context, true, true, true);
             actionTextView.setAnimationProperties(.45f, 0, 250, CubicBezierInterpolator.EASE_OUT_QUINT);
             actionTextView.setTextSize(dp(15));
-            actionTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader));
+            actionTextView.setTextColor(0xff00c8ff);
             actionTextView.setGravity(LocaleController.isRTL ? Gravity.LEFT : Gravity.RIGHT);
             addView(actionTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 20, (LocaleController.isRTL ? Gravity.LEFT : Gravity.RIGHT) | Gravity.BOTTOM, 21, 15, 21, 2));
 
@@ -1239,7 +1239,7 @@ public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
                 paint.setTextSize(dp(15.33f));
                 paint.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
 
-                selectedTextPaint.setColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText2));
+                selectedTextPaint.setColor(0xff00c8ff);
                 selectedTextPaint.setTextSize(dp(17));
                 selectedTextPaint.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
 

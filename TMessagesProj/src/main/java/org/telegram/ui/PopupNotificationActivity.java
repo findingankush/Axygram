@@ -815,7 +815,7 @@ public class PopupNotificationActivity extends Activity implements NotificationC
 
                         TextView textView = new TextView(this);
                         textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
-                        textView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText));
+                        textView.setTextColor(0xff00c8ff);
                         textView.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
                         textView.setText(button.text.toUpperCase());
                         textView.setTag(button);

@@ -153,7 +153,9 @@ public class PollEditTextCell extends FrameLayout {
             moveImageView.setFocusable(false);
             moveImageView.setScaleType(ImageView.ScaleType.CENTER);
             moveImageView.setImageResource(R.drawable.poll_reorder);
-            moveImageView.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon), PorterDuff.Mode.MULTIPLY));
+            moveImageView.setColorFilter(new PorterDuffColorFilter(androidx.core.graphics.ColorUtils.blendARGB(
+                Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon),
+                0xff00c8ff, 0.16f), PorterDuff.Mode.MULTIPLY));
             addView(moveImageView, LayoutHelper.createFrame(48, 48, (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.TOP, 6, 2, 6, 0));
 
             deleteImageView = new ImageView(context);
@@ -162,7 +164,9 @@ public class PollEditTextCell extends FrameLayout {
             deleteImageView.setBackgroundDrawable(Theme.createSelectorDrawable(Theme.getColor(Theme.key_stickers_menuSelector)));
             deleteImageView.setImageResource(R.drawable.poll_remove);
             deleteImageView.setOnClickListener(onDelete);
-            deleteImageView.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon), PorterDuff.Mode.MULTIPLY));
+            deleteImageView.setColorFilter(new PorterDuffColorFilter(androidx.core.graphics.ColorUtils.blendARGB(
+                Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon),
+                0xff00c8ff, 0.16f), PorterDuff.Mode.MULTIPLY));
             deleteImageView.setContentDescription(LocaleController.getString("Delete", R.string.Delete));
             addView(deleteImageView, LayoutHelper.createFrame(48, 50, (LocaleController.isRTL ? Gravity.LEFT : Gravity.RIGHT) | Gravity.TOP, LocaleController.isRTL ? 3 : 0, 0, LocaleController.isRTL ? 0 : 3, 0));
 
@@ -196,7 +200,9 @@ public class PollEditTextCell extends FrameLayout {
                 int p = AndroidUtilities.dp(8);
                 iconImageView[i].setPadding(p, p, p, p);
                 iconImageView[i].setOnClickListener(onChangeIcon);
-                iconImageView[i].setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon), PorterDuff.Mode.MULTIPLY));
+                iconImageView[i].setColorFilter(new PorterDuffColorFilter(androidx.core.graphics.ColorUtils.blendARGB(
+                Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon),
+                0xff00c8ff, 0.16f), PorterDuff.Mode.MULTIPLY));
                 iconImageView[i].setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
                 addView(iconImageView[i], LayoutHelper.createFrame(48, 48, (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.TOP, 8, 2, 8, 0));
             }

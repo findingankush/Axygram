@@ -260,7 +260,7 @@ public class FloatingDebugView extends FrameLayout implements NotificationCenter
                     }
                     case HEADER: {
                         HeaderCell cell = (HeaderCell) holder.itemView;
-                        cell.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader));
+                        cell.setTextColor(0xff00c8ff);
                         cell.setText(item.title);
                         break;
                     }

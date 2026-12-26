@@ -6394,7 +6394,10 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
             public void onDraw(Canvas canvas) {
                 int bottom = Theme.chat_composeShadowDrawable.getIntrinsicHeight();
                 AndroidUtilities.rectTmp2.set(0, bottom, getMeasuredWidth(), getMeasuredHeight());
-                contentView.drawBlurRect(canvas, getY(), AndroidUtilities.rectTmp2, getThemedPaint(Theme.key_paint_chatComposeBackground), false);
+                Paint nexusComposePaint = new Paint(getThemedPaint(Theme.key_paint_chatComposeBackground));
+                nexusComposePaint.setColor(androidx.core.graphics.ColorUtils.blendARGB(
+                        nexusComposePaint.getColor(), 0xff00c8ff, 0.07f));
+                contentView.drawBlurRect(canvas, getY(), AndroidUtilities.rectTmp2, nexusComposePaint, false);
                 if (!ExteraConfig.disableDividers)
                     canvas.drawLine(0, bottom, getMeasuredWidth(), bottom, Theme.dividerPaint);
             }
@@ -6838,7 +6841,8 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
                     if (backgroundPaint == null) {
                         backgroundPaint = new Paint();
                     }
-                    backgroundPaint.setColor(getThemedColor(Theme.key_chat_messagePanelBackground));
+                    backgroundPaint.setColor(androidx.core.graphics.ColorUtils.blendARGB(
+                            getThemedColor(Theme.key_chat_messagePanelBackground), 0xff00c8ff, 0.07f));
                     AndroidUtilities.rectTmp2.set(0, bottom, getMeasuredWidth(), getMeasuredHeight());
                     contentView.drawBlurRect(canvas, getY(), AndroidUtilities.rectTmp2, backgroundPaint, false);
                 } else {
@@ -7702,7 +7706,10 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
             public void onDraw(Canvas canvas) {
                 int bottom = Theme.chat_composeShadowDrawable.getIntrinsicHeight();
                 AndroidUtilities.rectTmp2.set(0, bottom, getMeasuredWidth(), getMeasuredHeight());
-                contentView.drawBlurRect(canvas, getY(), AndroidUtilities.rectTmp2, getThemedPaint(Theme.key_paint_chatComposeBackground), false);
+                Paint nexusComposePaint = new Paint(getThemedPaint(Theme.key_paint_chatComposeBackground));
+                nexusComposePaint.setColor(androidx.core.graphics.ColorUtils.blendARGB(
+                        nexusComposePaint.getColor(), 0xff00c8ff, 0.07f));
+                contentView.drawBlurRect(canvas, getY(), AndroidUtilities.rectTmp2, nexusComposePaint, false);
                 if (!ExteraConfig.disableDividers)
                     canvas.drawLine(0, bottom, getMeasuredWidth(), bottom, Theme.dividerPaint);
             }

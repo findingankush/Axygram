@@ -206,7 +206,7 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
             string.append(LocaleController.getString("ClearLocalDatabase", R.string.ClearLocalDatabase));
 //            string.append("\t");
 //            SpannableString databaseSizeString = new SpannableString(AndroidUtilities.formatFileSize(databaseSize));
-//            databaseSizeString.setSpan(new ForegroundColorSpan(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText)), 0, databaseSizeString.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+//            databaseSizeString.setSpan(new ForegroundColorSpan(0xff00c8ff), 0, databaseSizeString.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 //            string.append(databaseSizeString);
             clearDatabaseItem.setText(string);
         }

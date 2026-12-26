@@ -4321,7 +4321,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             contentView.addView(blurredView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         }
 
-        actionBarDefaultPaint.setColor(Theme.getColor(folderId == 0 ? Theme.key_actionBarDefault : Theme.key_actionBarDefaultArchived));
+        actionBarDefaultPaint.setColor(ColorUtils.setAlphaComponent(
+                ColorUtils.blendARGB(
+                        Theme.getColor(folderId == 0 ? Theme.key_actionBarDefault : Theme.key_actionBarDefaultArchived),
+                        0xff00c8ff,
+                        0.10f
+                ),
+                225
+        ));
         if (inPreviewMode) {
             final TLRPC.User currentUser = getUserConfig().getCurrentUser();
             avatarContainer = new ChatAvatarContainer(actionBar.getContext(), null, false);
@@ -4514,13 +4521,18 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 }
 
                 if (folderId != 0) {
-                    actionBarDefaultPaint.setColor(
+                    actionBarDefaultPaint.setColor(ColorUtils.setAlphaComponent(
                         ColorUtils.blendARGB(
-                            Theme.getColor(Theme.key_actionBarDefaultArchived),
-                            Theme.getColor(Theme.key_actionBarDefault),
-                            progress
-                        )
-                    );
+                                ColorUtils.blendARGB(
+                                        Theme.getColor(Theme.key_actionBarDefaultArchived),
+                                        Theme.getColor(Theme.key_actionBarDefault),
+                                        progress
+                                ),
+                                0xff00c8ff,
+                                0.10f
+                        ),
+                        225
+                ));
                 }
 
                 if (transitionPage != null) {

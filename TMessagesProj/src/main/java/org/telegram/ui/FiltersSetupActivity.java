@@ -88,7 +88,7 @@ public class FiltersSetupActivity extends BaseFragment implements NotificationCe
             textView.setTextSize(16);
             textView.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_REGULAR));
             textView.setGravity(LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT);
-            textView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText2));
+            textView.setTextColor(0xff00c8ff);
             textView.setTag(Theme.key_windowBackgroundWhiteBlueText2);
             addView(textView);
 

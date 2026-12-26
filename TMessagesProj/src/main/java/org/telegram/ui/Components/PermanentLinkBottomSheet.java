@@ -73,8 +73,8 @@ public class PermanentLinkBottomSheet extends BottomSheet {
         manage = new TextView(context);
         manage.setText(LocaleController.getString("ManageInviteLinks", R.string.ManageInviteLinks));
         manage.setTextSize(14);
-        manage.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText));
-        manage.setBackground(Theme.createRadSelectorDrawable(ColorUtils.setAlphaComponent(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText), (int) (255 * 0.3f)), AndroidUtilities.dp(4), AndroidUtilities.dp(4)));
+        manage.setTextColor(0xff00c8ff);
+        manage.setBackground(Theme.createRadSelectorDrawable(ColorUtils.setAlphaComponent(0xff00c8ff, (int) (255 * 0.3f)), AndroidUtilities.dp(4), AndroidUtilities.dp(4)));
         manage.setPadding(AndroidUtilities.dp(12), AndroidUtilities.dp(4), AndroidUtilities.dp(12), AndroidUtilities.dp(4));
 
         manage.setOnClickListener(view -> {
@@ -166,7 +166,7 @@ public class PermanentLinkBottomSheet extends BottomSheet {
 
     private void updateColors() {
         imageView.setBackground(Theme.createCircleDrawable(AndroidUtilities.dp(90), Theme.getColor(Theme.key_featuredStickers_addButton)));
-        manage.setBackground(Theme.createRadSelectorDrawable(ColorUtils.setAlphaComponent(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText), (int) (255 * 0.3f)), AndroidUtilities.dp(4), AndroidUtilities.dp(4)));
+        manage.setBackground(Theme.createRadSelectorDrawable(ColorUtils.setAlphaComponent(0xff00c8ff, (int) (255 * 0.3f)), AndroidUtilities.dp(4), AndroidUtilities.dp(4)));
         int color = Theme.getColor(Theme.key_featuredStickers_buttonText);
         linkIcon.setLayerColor("Top.**", color);
         linkIcon.setLayerColor("Bottom.**", color);

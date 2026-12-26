@@ -37,9 +37,13 @@ public class CanvasUtils {
 
     public static Drawable createFabBackground(boolean altColor) {
         int r = AndroidUtilities.dp(ExteraConfig.squareFab ? 16 : 100);
-        int c = Theme.getColor(altColor ? Theme.key_dialogFloatingButton : Theme.key_chats_actionBackground);
-        int pc = Theme.getColor(altColor ? Theme.key_dialogFloatingButtonPressed : Theme.key_chats_actionPressedBackground);
-        return Theme.createSimpleSelectorRoundRectDrawable(r, c, pc);
+        int baseColor = Theme.getColor(altColor ? Theme.key_dialogFloatingButton : Theme.key_chats_actionBackground);
+        int pressedColor = Theme.getColor(altColor ? Theme.key_dialogFloatingButtonPressed : Theme.key_chats_actionPressedBackground);
+
+        int nexusColor = androidx.core.graphics.ColorUtils.blendARGB(baseColor, 0xff00c8ff, 0.22f);
+        int nexusPressedColor = androidx.core.graphics.ColorUtils.blendARGB(pressedColor, 0xff00a6d6, 0.30f);
+
+        return Theme.createSimpleSelectorRoundRectDrawable(r, nexusColor, nexusPressedColor);
     }
 
     public static CombinedDrawable createCircleDrawableWithIcon(Context context, int iconRes, int size) {

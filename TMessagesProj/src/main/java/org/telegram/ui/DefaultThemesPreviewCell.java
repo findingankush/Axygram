@@ -171,7 +171,7 @@ public class DefaultThemesPreviewCell extends LinearLayout {
                     if (DrawerProfileCell.switchingTheme) {
                         return;
                     }
-                    int iconOldColor = Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4);
+                    int iconOldColor = 0xff00c8ff;
                     int navBarOldColor = Theme.getColor(Theme.key_windowBackgroundGray);
                     DrawerProfileCell.switchingTheme = true;
                     SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("themeconfig", Activity.MODE_PRIVATE);
@@ -211,7 +211,7 @@ public class DefaultThemesPreviewCell extends LinearLayout {
                         updateDayNightMode();
                         updateSelectedPosition();
 
-                        int iconNewColor = Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4);
+                        int iconNewColor = 0xff00c8ff;
                         darkThemeDrawable.setColorFilter(new PorterDuffColorFilter(iconNewColor, PorterDuff.Mode.SRC_IN));
                         ValueAnimator valueAnimator = ValueAnimator.ofFloat(0, 1f);
                         valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
@@ -441,7 +441,7 @@ public class DefaultThemesPreviewCell extends LinearLayout {
 
     public void updateColors() {
         if (currentType == ThemeActivity.THEME_TYPE_BASIC) {
-            darkThemeDrawable.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4), PorterDuff.Mode.SRC_IN));
+            darkThemeDrawable.setColorFilter(new PorterDuffColorFilter(0xff00c8ff, PorterDuff.Mode.SRC_IN));
 
             Theme.setSelectorDrawableColor(dayNightCell.getBackground(), Theme.getColor(Theme.key_listSelector), true);
             browseThemesCell.setBackground(Theme.createSelectorWithBackgroundDrawable(Theme.getColor(Theme.key_windowBackgroundWhite), Theme.getColor(Theme.key_listSelector)));

@@ -96,7 +96,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
         });
 
         contentView = new FrameLayout(context);
-        contentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundGray));
+        contentView.setBackgroundColor(0xff0b1b30);
 
         listView = new RecyclerListView(context);
         listView.setLayoutManager(layoutManager = new LinearLayoutManager(context));
@@ -329,11 +329,11 @@ public class LiteModeSettingsActivity extends BaseFragment {
             View view = null;
             if (viewType == VIEW_TYPE_HEADER) {
                 view = new HeaderCell(context);
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(0xff071426);
             } else if (viewType == VIEW_TYPE_SLIDER) {
                 PowerSaverSlider powerSaverSlider = new PowerSaverSlider(context);
                 view = powerSaverSlider;
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(0xff071426);
             } else if (viewType == VIEW_TYPE_INFO) {
                 view = new TextInfoPrivacyCell(context) {
                     @Override
@@ -355,7 +355,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
                 view = new SwitchCell(context);
             } else if (viewType == VIEW_TYPE_SWITCH2) {
                 view = new TextCell(context, 23, false, true, null);
-                view.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+                view.setBackgroundColor(0xff071426);
             }
             return new RecyclerListView.Holder(view);
         }
@@ -444,7 +444,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
             super(context);
 
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
-            setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+            setBackgroundColor(0xff071426);
 
             imageView = new ImageView(context);
             imageView.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon), PorterDuff.Mode.MULTIPLY));
@@ -694,13 +694,13 @@ public class LiteModeSettingsActivity extends BaseFragment {
             headerTextView = new TextView(context);
             headerTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
             headerTextView.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
-            headerTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader));
+            headerTextView.setTextColor(0xff00c8ff);
             headerTextView.setGravity(LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT);
             headerTextView.setText(LocaleController.getString("LiteBatteryTitle"));
             headerLayout.addView(headerTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL));
 
             headerOnView = new AnimatedTextView(context, true, false, false) {
-                Drawable backgroundDrawable = Theme.createRoundRectDrawable(AndroidUtilities.dp(4), Theme.multAlpha(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader), 0.15f));
+                Drawable backgroundDrawable = Theme.createRoundRectDrawable(AndroidUtilities.dp(4), Theme.multAlpha(0xff00c8ff, 0.15f));
 
                 @Override
                 protected void onDraw(Canvas canvas) {
@@ -713,7 +713,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
             headerOnView.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
             headerOnView.setPadding(AndroidUtilities.dp(5.33f), AndroidUtilities.dp(2), AndroidUtilities.dp(5.33f), AndroidUtilities.dp(2));
             headerOnView.setTextSize(AndroidUtilities.dp(12));
-            headerOnView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader));
+            headerOnView.setTextColor(0xff00c8ff);
             headerLayout.addView(headerOnView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 17, Gravity.CENTER_VERTICAL, 6, 1, 0, 0));
 
             addView(headerLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.FILL_HORIZONTAL, 21, 17, 21, 0));
@@ -772,7 +772,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
             middleTextView.setAnimationProperties(.45f, 0, 240, CubicBezierInterpolator.EASE_OUT_QUINT);
             middleTextView.setGravity(Gravity.CENTER_HORIZONTAL);
             middleTextView.setTextSize(dp(13));
-            middleTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText));
+            middleTextView.setTextColor(0xff00c8ff);
             valuesView.addView(middleTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER));
 
             batteryText = new SpannableStringBuilder("b");
@@ -905,7 +905,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
                 onActiveAnimator = ValueAnimator.ofFloat(onActiveT, activeT);
                 onActiveAnimator.addUpdateListener(anm -> rightTextView.setTextColor(ColorUtils.blendARGB(
                     Theme.getColor(Theme.key_windowBackgroundWhiteGrayText),
-                    Theme.getColor(Theme.key_windowBackgroundWhiteBlueText),
+                    0xff00c8ff,
                     onActiveT = (float) anm.getAnimatedValue()
                 )));
                 onActiveAnimator.addListener(new AnimatorListenerAdapter() {
@@ -913,7 +913,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
                     public void onAnimationEnd(Animator animation) {
                         rightTextView.setTextColor(ColorUtils.blendARGB(
                             Theme.getColor(Theme.key_windowBackgroundWhiteGrayText),
-                            Theme.getColor(Theme.key_windowBackgroundWhiteBlueText),
+                            0xff00c8ff,
                             onActiveT = (float) activeT
                         ));
                     }
@@ -939,7 +939,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
                 offActiveAnimator = ValueAnimator.ofFloat(offActiveT, activeT);
                 offActiveAnimator.addUpdateListener(anm -> leftTextView.setTextColor(ColorUtils.blendARGB(
                         Theme.getColor(Theme.key_windowBackgroundWhiteGrayText),
-                        Theme.getColor(Theme.key_windowBackgroundWhiteBlueText),
+                        0xff00c8ff,
                         offActiveT = (float) anm.getAnimatedValue()
                 )));
                 offActiveAnimator.addListener(new AnimatorListenerAdapter() {
@@ -947,7 +947,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
                     public void onAnimationEnd(Animator animation) {
                         leftTextView.setTextColor(ColorUtils.blendARGB(
                             Theme.getColor(Theme.key_windowBackgroundWhiteGrayText),
-                            Theme.getColor(Theme.key_windowBackgroundWhiteBlueText),
+                            0xff00c8ff,
                             offActiveT = (float) activeT
                         ));
                     }

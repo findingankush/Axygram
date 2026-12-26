@@ -1013,7 +1013,7 @@ public class CachedMediaLayout extends FrameLayout implements NestedSizeNotifier
             sizeTextView = new TextView(context);
             sizeTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
             sizeTextView.setGravity(Gravity.RIGHT);
-            sizeTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText));
+            sizeTextView.setTextColor(0xff00c8ff);
 
             if (LocaleController.isRTL) {
                 addView(checkBox, LayoutHelper.createFrame(24, 24, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 18, 0));

@@ -36,7 +36,9 @@ public class InviteTextCell extends FrameLayout {
 
         imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon), PorterDuff.Mode.MULTIPLY));
+        imageView.setColorFilter(new PorterDuffColorFilter(androidx.core.graphics.ColorUtils.blendARGB(
+                Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon),
+                0xff00c8ff, 0.16f), PorterDuff.Mode.MULTIPLY));
         addView(imageView);
     }
 

@@ -1613,7 +1613,7 @@ public class FilterCreateActivity extends BaseFragment {
             super(context);
 
             textView = new TextView(context);
-            textView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+            textView.setTextColor(0xff00c8ff);
             textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
             textView.setText(LocaleController.getString("CreateNewLink", R.string.CreateNewLink));
             textView.setGravity(LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT);

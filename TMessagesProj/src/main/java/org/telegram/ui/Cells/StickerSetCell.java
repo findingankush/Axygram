@@ -235,7 +235,9 @@ public class StickerSetCell extends FrameLayout {
             textView.setTranslationY(0);
         }
         if (icon != 0) {
-            imageView.setImageResource(icon, Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon));
+            imageView.setImageResource(icon, androidx.core.graphics.ColorUtils.blendARGB(
+                Theme.getColor(Theme.key_windowBackgroundWhiteGrayIcon),
+                0xff00c8ff, 0.16f));
             imageView.setVisibility(VISIBLE);
             if (progressView != null) {
                 progressView.setVisibility(INVISIBLE);

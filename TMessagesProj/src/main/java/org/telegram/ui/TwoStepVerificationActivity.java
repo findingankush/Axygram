@@ -323,7 +323,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         cancelResetButton.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
         cancelResetButton.setPadding(AndroidUtilities.dp(32), 0, AndroidUtilities.dp(32), 0);
         cancelResetButton.setText(LocaleController.getString("CancelReset", R.string.CancelReset));
-        cancelResetButton.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+        cancelResetButton.setTextColor(0xff00c8ff);
         cancelResetButton.setVisibility(View.GONE);
         frameLayout.addView(cancelResetButton, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 56, Gravity.BOTTOM, 0, 0, 0, 16));
         cancelResetButton.setOnClickListener(v -> cancelPasswordReset());
@@ -530,7 +530,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
                 cancelResetButton.setVisibility(View.VISIBLE);
                 bottomButton.setVisibility(View.VISIBLE);
             }
-            bottomButton.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+            bottomButton.setTextColor(0xff00c8ff);
             AndroidUtilities.cancelRunOnUIThread(updateTimeRunnable);
         } else {
             int t = Math.max(1, currentPassword.pending_reset_date - getConnectionsManager().getCurrentTime());

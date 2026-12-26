@@ -421,7 +421,7 @@ public class FiltersListBottomSheet extends BottomSheet implements NotificationC
                 drawable1.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_switchTrackChecked), PorterDuff.Mode.MULTIPLY));
                 drawable2.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_checkboxCheck), PorterDuff.Mode.MULTIPLY));
                 CombinedDrawable combinedDrawable = new CombinedDrawable(drawable1, drawable2);
-                cell.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+                cell.setTextColor(0xff00c8ff);
                 cell.setTextAndIcon(LocaleController.getString("CreateNewFilter", R.string.CreateNewFilter), combinedDrawable);
             }
         }

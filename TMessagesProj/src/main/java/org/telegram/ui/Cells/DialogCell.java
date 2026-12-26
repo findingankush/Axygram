@@ -3221,6 +3221,9 @@ public class DialogCell extends BaseCell {
         if (isSelected) {
             rect.set(0, 0, getMeasuredWidth(), AndroidUtilities.lerp(getMeasuredHeight(), getCollapsedHeight(), rightFragmentOpenedProgress));
             rect.offset(0, -translateY + collapseOffset);
+            int nexusSelectionColor = androidx.core.graphics.ColorUtils.blendARGB(
+                    Theme.dialogs_tabletSeletedPaint.getColor(), 0xff00c8ff, 0.12f);
+            Theme.dialogs_tabletSeletedPaint.setColor(nexusSelectionColor);
             canvas.drawRoundRect(rect, cornersRadius, cornersRadius, Theme.dialogs_tabletSeletedPaint);
         }
 

@@ -1628,7 +1628,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
         linearLayout2.addView(passwordInfoRequestTextView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
 
         passwordForgotButton = new TextView(context);
-        passwordForgotButton.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+        passwordForgotButton.setTextColor(0xff00c8ff);
         passwordForgotButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
         passwordForgotButton.setText(LocaleController.getString("ForgotPassword", R.string.ForgotPassword));
         passwordForgotButton.setPadding(0, 0, 0, 0);
@@ -2512,9 +2512,9 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
         emptyLayout.addView(emptyTextView2, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER, 0, 14, 0, 0));
 
         emptyTextView3 = new TextView(context);
-        emptyTextView3.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+        emptyTextView3.setTextColor(0xff00c8ff);
         emptyTextView3.setPadding(AndroidUtilities.dp(12), AndroidUtilities.dp(4), AndroidUtilities.dp(12), AndroidUtilities.dp(4));
-        emptyTextView3.setBackground(Theme.createSelectorDrawable(ColorUtils.setAlphaComponent(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4), 0x20), Theme.RIPPLE_MASK_ROUNDRECT_6DP));
+        emptyTextView3.setBackground(Theme.createSelectorDrawable(ColorUtils.setAlphaComponent(0xff00c8ff, 0x20), Theme.RIPPLE_MASK_ROUNDRECT_6DP));
         emptyTextView3.setGravity(Gravity.CENTER);
         emptyTextView3.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
         emptyTextView3.setTypeface(AndroidUtilities.getTypeface("fonts/rmedium.ttf"));
@@ -2719,7 +2719,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
 
         if (!TextUtils.isEmpty(currentEmail)) {
             TextSettingsCell settingsCell1 = new TextSettingsCell(context);
-            settingsCell1.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+            settingsCell1.setTextColor(0xff00c8ff);
             settingsCell1.setBackgroundDrawable(Theme.getSelectorDrawable(true));
             settingsCell1.setText(LocaleController.formatString("PassportPhoneUseSame", R.string.PassportPhoneUseSame, currentEmail), false);
             linearLayout2.addView(settingsCell1, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
@@ -2805,7 +2805,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
 
         String currentPhone = UserConfig.getInstance(currentAccount).getCurrentUser().phone;
         TextSettingsCell settingsCell1 = new TextSettingsCell(context);
-        settingsCell1.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+        settingsCell1.setTextColor(0xff00c8ff);
         settingsCell1.setBackgroundDrawable(Theme.getSelectorDrawable(true));
         settingsCell1.setText(LocaleController.formatString("PassportPhoneUseSame", R.string.PassportPhoneUseSame, PhoneFormat.getInstance().format("+" + currentPhone)), false);
         linearLayout2.addView(settingsCell1, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
@@ -3343,7 +3343,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
             inputFields[a].setSupportRtlHint(true);
             inputFields[a].setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
             inputFields[a].setHintColor(Theme.getColor(Theme.key_windowBackgroundWhiteHintText));
-            inputFields[a].setHeaderHintColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader));
+            inputFields[a].setHeaderHintColor(0xff00c8ff);
             inputFields[a].setTransformHintToHeader(true);
             inputFields[a].setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
             inputFields[a].setBackgroundDrawable(null);
@@ -4136,7 +4136,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
             inputFields[a].setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
             inputFields[a].setHintColor(Theme.getColor(Theme.key_windowBackgroundWhiteHintText));
             inputFields[a].setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
-            inputFields[a].setHeaderHintColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader));
+            inputFields[a].setHeaderHintColor(0xff00c8ff);
             inputFields[a].setTransformHintToHeader(true);
             inputFields[a].setBackgroundDrawable(null);
             inputFields[a].setCursorColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
@@ -4476,7 +4476,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
             inputExtraFields[a].setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
             inputExtraFields[a].setHintColor(Theme.getColor(Theme.key_windowBackgroundWhiteHintText));
             inputExtraFields[a].setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
-            inputExtraFields[a].setHeaderHintColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader));
+            inputExtraFields[a].setHeaderHintColor(0xff00c8ff);
             inputExtraFields[a].setTransformHintToHeader(true);
             inputExtraFields[a].setBackgroundDrawable(null);
             inputExtraFields[a].setCursorColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
@@ -7335,7 +7335,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
                     super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(100), MeasureSpec.AT_MOST));
                 }
             };
-            problemText.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+            problemText.setTextColor(0xff00c8ff);
             problemText.setLineSpacing(AndroidUtilities.dp(2), 1.0f);
             problemText.setPadding(0, AndroidUtilities.dp(2), 0, AndroidUtilities.dp(10));
             problemText.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);

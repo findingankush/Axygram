@@ -389,7 +389,7 @@ public class InviteLinkBottomSheet extends BottomSheet {
 
     private void updateColorForView(View view) {
         if (view instanceof HeaderCell) {
-            ((HeaderCell) view).getTextView().setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader));
+            ((HeaderCell) view).getTextView().setTextColor(0xff00c8ff);
         } else if (view instanceof LinkActionView) {
             ((LinkActionView) view).updateColors();
         } else if (view instanceof TextInfoPrivacyCell) {
