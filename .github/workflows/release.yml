@@ -16,19 +16,25 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Create API_KEYS
+      - name: Configure signing and API
         env:
           API_ID: ${{ secrets.API_ID }}
           API_HASH: ${{ secrets.API_HASH }}
-          CERT_KEY: ${{ secrets.CERT_KEY }}
+          KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.SIGNING_KEY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
         run: |
+          mkdir -p TMessagesProj/config
+          echo "$KEYSTORE" | base64 -d > TMessagesProj/config/extera.jks
+
           cat > API_KEYS <<EOF2
           APP_ID = ${API_ID}
           APP_HASH = "${API_HASH}"
           MAPS_V2_API = ""
-          SIGNING_KEY_PASSWORD = ${CERT_KEY}
-          SIGNING_KEY_ALIAS = ${CERT_KEY}
-          SIGNING_KEY_STORE_PASSWORD = ${CERT_KEY}
+          SIGNING_KEY_STORE_PASSWORD = ${STORE_PASSWORD}
+          SIGNING_KEY_PASSWORD = ${KEY_PASSWORD}
+          SIGNING_KEY_ALIAS = ${KEY_ALIAS}
           EOF2
 
       - name: Setup Java
@@ -43,12 +49,12 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Install build dependencies
+      - name: Install dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y bison gcc make curl ninja-build ccache
 
-      - name: Build APK
+      - name: Build Release APK
         run: |
           chmod +x gradlew
           ./gradlew assembleAfatRelease
