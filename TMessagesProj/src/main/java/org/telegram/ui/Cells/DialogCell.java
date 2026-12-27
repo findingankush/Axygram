@@ -163,6 +163,11 @@ public class DialogCell extends BaseCell {
     private Paint timerPaint;
     private Paint timerPaint2;
 
+    // NEXUSGRAM: subtle glass-card treatment for each conversation row.
+    private final Paint nexusCardPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint nexusCardStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF nexusCardRect = new RectF();
+
     private Path thumbPath = new Path();
     private SpoilerEffect thumbSpoiler = new SpoilerEffect();
 
@@ -3031,6 +3036,19 @@ public class DialogCell extends BaseCell {
             }
             return;
         }
+
+        // NEXUSGRAM: translucent navy/cyan surface behind each chat row.
+        // Drawn before Telegram's text, avatar and swipe layers, so all native
+        // interactions and message-state indicators remain untouched.
+        float cardInset = AndroidUtilities.dp(7);
+        nexusCardRect.set(cardInset, AndroidUtilities.dp(3), getMeasuredWidth() - cardInset, getMeasuredHeight() - AndroidUtilities.dp(3));
+        nexusCardPaint.setStyle(Paint.Style.FILL);
+        nexusCardPaint.setColor(0x1217bfff);
+        canvas.drawRoundRect(nexusCardRect, AndroidUtilities.dp(14), AndroidUtilities.dp(14), nexusCardPaint);
+        nexusCardStrokePaint.setStyle(Paint.Style.STROKE);
+        nexusCardStrokePaint.setStrokeWidth(AndroidUtilities.dp(0.7f));
+        nexusCardStrokePaint.setColor(0x2438cfff);
+        canvas.drawRoundRect(nexusCardRect, AndroidUtilities.dp(14), AndroidUtilities.dp(14), nexusCardStrokePaint);
 
         if (clipProgress != 0.0f && Build.VERSION.SDK_INT != 24) {
             canvas.save();
