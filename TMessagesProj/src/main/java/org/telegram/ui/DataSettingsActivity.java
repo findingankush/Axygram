@@ -78,6 +78,7 @@ public class DataSettingsActivity extends BaseFragment {
     private int mediaDownloadSection2Row;
     private int usageSectionRow;
     private int storageUsageRow;
+    private int downloadManagerRow = -1;
     private int dataUsageRow;
     private int usageSection2Row;
     private int streamSectionRow;
@@ -128,6 +129,7 @@ public class DataSettingsActivity extends BaseFragment {
         rowCount = 0;
         usageSectionRow = rowCount++;
         storageUsageRow = rowCount++;
+        downloadManagerRow = rowCount++;
         dataUsageRow = rowCount++;
         storageNumRow = -1;
         storageDirs = AndroidUtilities.getRootDirs();
@@ -418,6 +420,8 @@ public class DataSettingsActivity extends BaseFragment {
                 }
             } else if (position == storageUsageRow) {
                 presentFragment(new CacheControlActivity());
+            } else if (position == downloadManagerRow) {
+                presentFragment(new DownloadManagerActivity());
             } else if (position == useLessDataForCallsRow) {
                 final SharedPreferences preferences = MessagesController.getGlobalMainSettings();
                 int selected = 0;
@@ -881,7 +885,7 @@ public class DataSettingsActivity extends BaseFragment {
         }
 
         public boolean isRowEnabled(int position) {
-            return position == mobileRow || position == roamingRow || position == wifiRow || position == storageUsageRow || position == useLessDataForCallsRow || position == dataUsageRow || position == proxyRow || position == clearDraftsRow ||
+            return position == mobileRow || position == roamingRow || position == wifiRow || position == downloadManagerRow || position == storageUsageRow || position == useLessDataForCallsRow || position == dataUsageRow || position == proxyRow || position == clearDraftsRow ||
                     position == enableCacheStreamRow || position == enableStreamRow || position == enableAllStreamRow || position == enableMkvRow || position == quickRepliesRow || position == autoplayVideoRow || position == autoplayGifsRow ||
                     position == storageNumRow || position == saveToGalleryGroupsRow || position == saveToGalleryPeerRow || position == saveToGalleryChannelsRow || position == resetDownloadRow;
         }
@@ -940,7 +944,7 @@ public class DataSettingsActivity extends BaseFragment {
                 return 4;
             } else if (position == mobileRow || position == wifiRow || position == roamingRow || position == saveToGalleryGroupsRow || position == saveToGalleryPeerRow || position == saveToGalleryChannelsRow) {
                 return 5;
-            } else if (position == storageUsageRow || position == dataUsageRow || position == storageNumRow) {
+            } else if (position == downloadManagerRow || position == storageUsageRow || position == dataUsageRow || position == storageNumRow) {
                 return 6;
             } else {
                 return 1;
