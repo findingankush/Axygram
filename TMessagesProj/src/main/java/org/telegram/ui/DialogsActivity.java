@@ -40,6 +40,7 @@ import android.graphics.drawable.AnimatedVectorDrawable;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -3110,6 +3111,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         createActionMode(null);
 
         ContentView contentView = new ContentView(context);
+        // NEXUSGRAM: deep navy canvas behind the conversation list.
+        contentView.setBackgroundColor(0xff071426);
         fragmentView = contentView;
 
         int pagesCount = folderId == 0 && (initialDialogsType == DIALOGS_TYPE_DEFAULT && !onlySelect || initialDialogsType == DIALOGS_TYPE_FORWARD) ? 2 : 1;
@@ -10504,7 +10507,19 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (getParentActivity() == null || floatingButtonContainer == null) {
             return;
         }
-        Drawable drawable = CanvasUtils.createFabBackground();
+        // NEXUSGRAM: cyan-to-blue premium action button; retain AyuGram's
+        // circular/square preference and all existing click/animation logic.
+        GradientDrawable drawable = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                new int[]{0xff20d7ff, 0xff008fca}
+        );
+        if (ExteraConfig.squareFab) {
+            drawable.setShape(GradientDrawable.RECTANGLE);
+            drawable.setCornerRadius(AndroidUtilities.dp(18));
+        } else {
+            drawable.setShape(GradientDrawable.OVAL);
+        }
+        drawable.setStroke(AndroidUtilities.dp(1), 0x6688eaff);
         floatingButtonContainer.setBackground(drawable);
     }
 
