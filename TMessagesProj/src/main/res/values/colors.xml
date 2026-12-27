@@ -22,4 +22,5 @@
     <color name="nexus_accent_dark">#008FBF</color>
     <color name="nexus_background">#071426</color>
     <color name="nexus_glass">#1A00C8FF</color>
+    <color name="nexus_icon_background">#050817</color>
 </resources>

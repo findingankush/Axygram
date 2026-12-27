@@ -3111,8 +3111,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         createActionMode(null);
 
         ContentView contentView = new ContentView(context);
-        // NEXUSGRAM: deep navy canvas behind the conversation list.
-        contentView.setBackgroundColor(0xff071426);
+        // NEXUSGRAM: theme-aware canvas for Midnight Aurora and Aurora Light.
+        contentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
         fragmentView = contentView;
 
         int pagesCount = folderId == 0 && (initialDialogsType == DIALOGS_TYPE_DEFAULT && !onlySelect || initialDialogsType == DIALOGS_TYPE_FORWARD) ? 2 : 1;
@@ -4327,7 +4327,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         actionBarDefaultPaint.setColor(ColorUtils.setAlphaComponent(
                 ColorUtils.blendARGB(
                         Theme.getColor(folderId == 0 ? Theme.key_actionBarDefault : Theme.key_actionBarDefaultArchived),
-                        0xff00c8ff,
+                        Theme.getColor(Theme.key_windowBackgroundWhiteBlueText),
                         0.10f
                 ),
                 225
@@ -4531,7 +4531,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                         Theme.getColor(Theme.key_actionBarDefault),
                                         progress
                                 ),
-                                0xff00c8ff,
+                                Theme.getColor(Theme.key_windowBackgroundWhiteBlueText),
                                 0.10f
                         ),
                         225
@@ -10507,11 +10507,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (getParentActivity() == null || floatingButtonContainer == null) {
             return;
         }
-        // NEXUSGRAM: cyan-to-blue premium action button; retain AyuGram's
+        // NEXUSGRAM: cyan-to-violet action button; retain AyuGram's
         // circular/square preference and all existing click/animation logic.
+        int accent = Theme.getColor(Theme.key_windowBackgroundWhiteBlueText);
+        int violet = Theme.getColor(Theme.key_windowBackgroundWhiteBlueText3);
         GradientDrawable drawable = new GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
-                new int[]{0xff20d7ff, 0xff008fca}
+                new int[]{ColorUtils.blendARGB(accent, Color.WHITE, 0.16f), ColorUtils.blendARGB(accent, violet, 0.34f)}
         );
         if (ExteraConfig.squareFab) {
             drawable.setShape(GradientDrawable.RECTANGLE);
@@ -10519,7 +10521,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         } else {
             drawable.setShape(GradientDrawable.OVAL);
         }
-        drawable.setStroke(AndroidUtilities.dp(1), 0x6688eaff);
+        drawable.setStroke(AndroidUtilities.dp(1), ColorUtils.setAlphaComponent(ColorUtils.blendARGB(accent, Color.WHITE, 0.28f), 150));
         floatingButtonContainer.setBackground(drawable);
     }
 

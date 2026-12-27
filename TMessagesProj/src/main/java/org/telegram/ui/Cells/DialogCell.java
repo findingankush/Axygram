@@ -3037,17 +3037,20 @@ public class DialogCell extends BaseCell {
             return;
         }
 
-        // NEXUSGRAM: translucent navy/cyan surface behind each chat row.
+        // NEXUSGRAM: theme-aware glass surface behind each chat row.
         // Drawn before Telegram's text, avatar and swipe layers, so all native
         // interactions and message-state indicators remain untouched.
         float cardInset = AndroidUtilities.dp(7);
         nexusCardRect.set(cardInset, AndroidUtilities.dp(3), getMeasuredWidth() - cardInset, getMeasuredHeight() - AndroidUtilities.dp(3));
+        int cardSurface = Theme.getColor(Theme.key_chats_actionBackground, resourcesProvider);
+        int screenSurface = Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider);
+        int accentColor = Theme.getColor(Theme.key_windowBackgroundWhiteBlueText, resourcesProvider);
         nexusCardPaint.setStyle(Paint.Style.FILL);
-        nexusCardPaint.setColor(0x1217bfff);
+        nexusCardPaint.setColor(ColorUtils.blendARGB(screenSurface, cardSurface, Theme.isCurrentThemeDark() ? 0.82f : 0.94f));
         canvas.drawRoundRect(nexusCardRect, AndroidUtilities.dp(14), AndroidUtilities.dp(14), nexusCardPaint);
         nexusCardStrokePaint.setStyle(Paint.Style.STROKE);
         nexusCardStrokePaint.setStrokeWidth(AndroidUtilities.dp(0.7f));
-        nexusCardStrokePaint.setColor(0x2438cfff);
+        nexusCardStrokePaint.setColor(ColorUtils.setAlphaComponent(ColorUtils.blendARGB(screenSurface, accentColor, 0.22f), Theme.isCurrentThemeDark() ? 100 : 125));
         canvas.drawRoundRect(nexusCardRect, AndroidUtilities.dp(14), AndroidUtilities.dp(14), nexusCardStrokePaint);
 
         if (clipProgress != 0.0f && Build.VERSION.SDK_INT != 24) {
@@ -3240,7 +3243,7 @@ public class DialogCell extends BaseCell {
             rect.set(0, 0, getMeasuredWidth(), AndroidUtilities.lerp(getMeasuredHeight(), getCollapsedHeight(), rightFragmentOpenedProgress));
             rect.offset(0, -translateY + collapseOffset);
             int nexusSelectionColor = androidx.core.graphics.ColorUtils.blendARGB(
-                    Theme.dialogs_tabletSeletedPaint.getColor(), 0xff00c8ff, 0.12f);
+                    Theme.dialogs_tabletSeletedPaint.getColor(), Theme.getColor(Theme.key_windowBackgroundWhiteBlueText, resourcesProvider), 0.12f);
             Theme.dialogs_tabletSeletedPaint.setColor(nexusSelectionColor);
             canvas.drawRoundRect(rect, cornersRadius, cornersRadius, Theme.dialogs_tabletSeletedPaint);
         }

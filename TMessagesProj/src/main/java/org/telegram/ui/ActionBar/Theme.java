@@ -4460,16 +4460,28 @@ public class Theme {
         String[][] nexusThemes = {
             {"Nexus Dark", "nexus_dark.attheme", "1"},
             {"AMOLED Black", "amoled_black.attheme", "2"},
-            {"Nexus Cyan", "nexus_cyan.attheme", "3"}
+            {"Nexus Cyan", "nexus_cyan.attheme", "3"},
+            {"Midnight Aurora", "midnight_aurora.attheme", "4"},
+            {"Aurora Light", "aurora_light.attheme", "5"}
         };
 
         for (String[] nexusTheme : nexusThemes) {
             themeInfo = new ThemeInfo();
             themeInfo.name = nexusTheme[0];
             themeInfo.assetName = nexusTheme[1];
-            themeInfo.previewBackgroundColor = 0xff071426;
-            themeInfo.previewInColor = 0xff142a42;
-            themeInfo.previewOutColor = 0xff075477;
+            if ("Aurora Light".equals(nexusTheme[0])) {
+                themeInfo.previewBackgroundColor = 0xfff4f8fc;
+                themeInfo.previewInColor = 0xffffffff;
+                themeInfo.previewOutColor = 0xffddf5ff;
+            } else if ("Midnight Aurora".equals(nexusTheme[0])) {
+                themeInfo.previewBackgroundColor = 0xff071426;
+                themeInfo.previewInColor = 0xff142a42;
+                themeInfo.previewOutColor = 0xff075477;
+            } else {
+                themeInfo.previewBackgroundColor = 0xff071426;
+                themeInfo.previewInColor = 0xff142a42;
+                themeInfo.previewOutColor = 0xff075477;
+            }
             themeInfo.sortIndex = 8 + Integer.parseInt(nexusTheme[2]);
             themes.add(themeInfo);
             themesDict.put(themeInfo.name, themeInfo);
