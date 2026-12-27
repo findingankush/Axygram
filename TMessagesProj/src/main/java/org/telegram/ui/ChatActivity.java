@@ -513,7 +513,7 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
     private AnimatorSet alertViewAnimator;
     private final int searchContainerHeight = 51;
     private final int nexus_auto_download = 90101;
-    private View nexusAutoDownloadItem;
+    private ActionBarMenuItem.Item nexusAutoDownloadItem;
 
     private BlurredFrameLayout searchContainer;
     private View searchAsListTogglerView;
@@ -3149,8 +3149,7 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
                     autoDownloadPrefs.edit().putBoolean(autoDownloadKey, enabled).apply();
 
                     if (nexusAutoDownloadItem != null) {
-                        ((org.telegram.ui.ActionBar.ActionBarMenuSubItem) nexusAutoDownloadItem)
-                                .setText(enabled ? "Disable Auto Download" : "Enable Auto Download");
+                        nexusAutoDownloadItem.setText(enabled ? "Disable Auto Download" : "Enable Auto Download");
                     }
                     if (headerItem != null) {
                         headerItem.closeSubMenu();
