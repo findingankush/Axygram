@@ -153,7 +153,7 @@ public class TranslateButton extends FrameLayout {
         final int swipeBackIndex = popupLayout.addViewToSwipeBack(swipeBack);
 
         ActionBarMenuSubItem translateToButton = new ActionBarMenuSubItem(getContext(), true, false, resourcesProvider);
-        translateToButton.setTextAndIcon(LocaleController.getString("TranslateTo", R.string.TranslateTo), R.drawable.msg_translate);
+        translateToButton.setTextAndIcon("Instant Translate Language", R.drawable.msg_translate);
         translateToButton.setSubtext(TranslateAlert2.capitalFirst(TranslateAlert2.languageName(translateController.getDialogTranslateTo(dialogId))));
         translateToButton.setItemHeight(56);
         translateToButton.setOnClickListener(e -> popupLayout.getSwipeBack().openForeground(swipeBackIndex));

@@ -512,6 +512,9 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
     private TextView alertTextView;
     private AnimatorSet alertViewAnimator;
     private final int searchContainerHeight = 51;
+    private final int nexus_auto_download = 90101;
+    private View nexusAutoDownloadItem;
+
     private BlurredFrameLayout searchContainer;
     private View searchAsListTogglerView;
     private ImageView searchCalendarButton;
@@ -3139,6 +3142,19 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
                     getSendMessagesHelper().sendMessage("/settings", dialog_id, null, null, null, false, null, null, null, true, 0, null, false);
                 } else if (id == search) {
                     openSearchWithText(null);
+                } else if (id == nexus_auto_download) {
+                    SharedPreferences autoDownloadPrefs = MessagesController.getNotificationsSettings(currentAccount);
+                    String autoDownloadKey = "nexus_auto_download_" + dialog_id;
+                    boolean enabled = !autoDownloadPrefs.getBoolean(autoDownloadKey, false);
+                    autoDownloadPrefs.edit().putBoolean(autoDownloadKey, enabled).apply();
+
+                    if (nexusAutoDownloadItem != null) {
+                        ((org.telegram.ui.ActionBar.ActionBarMenuSubItem) nexusAutoDownloadItem)
+                                .setText(enabled ? "Disable Auto Download" : "Enable Auto Download");
+                    }
+                    if (headerItem != null) {
+                        headerItem.closeSubMenu();
+                    }
                 } else if (id == translate) {
                     getMessagesController().getTranslateController().setHideTranslateDialog(getDialogId(), false, true);
                     if (!getMessagesController().getTranslateController().toggleTranslatingDialog(getDialogId(), true)) {
@@ -3483,7 +3499,14 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
             if (searchItem != null) {
                 headerItem.lazilyAddSubItem(search, R.drawable.msg_search, LocaleController.getString("Search", R.string.Search));
             }
-            translateItem = headerItem.lazilyAddSubItem(translate, R.drawable.msg_translate, LocaleController.getString("TranslateMessage", R.string.TranslateMessage));
+            SharedPreferences autoDownloadPrefs = MessagesController.getNotificationsSettings(currentAccount);
+            boolean autoDownloadEnabled = autoDownloadPrefs.getBoolean("nexus_auto_download_" + dialog_id, false);
+            nexusAutoDownloadItem = headerItem.lazilyAddSubItem(
+                    nexus_auto_download,
+                    R.drawable.msg_download,
+                    autoDownloadEnabled ? "Disable Auto Download" : "Enable Auto Download"
+            );
+            translateItem = headerItem.lazilyAddSubItem(translate, R.drawable.msg_translate, "Instant Translate");
             updateTranslateItemVisibility();
             if (currentChat != null && !currentChat.creator && !ChatObject.hasAdminRights(currentChat)) {
                 headerItem.lazilyAddSubItem(report, R.drawable.msg_report, LocaleController.getString("ReportChat", R.string.ReportChat));
@@ -15372,8 +15395,133 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
         }
     }
 
+    private void nexusAutoDownloadDirectLinks(ArrayList<MessageObject> incomingMessages) {
+        if (incomingMessages == null || incomingMessages.isEmpty()
+                || ApplicationLoader.applicationContext == null) {
+            return;
+        }
+
+        SharedPreferences prefs = MessagesController.getNotificationsSettings(currentAccount);
+        String enabledKey = "nexus_auto_download_" + dialog_id;
+
+        if (!prefs.getBoolean(enabledKey, false)) {
+            return;
+        }
+
+        Context appContext = ApplicationLoader.applicationContext;
+        android.app.DownloadManager downloadManager =
+                (android.app.DownloadManager) appContext.getSystemService(Context.DOWNLOAD_SERVICE);
+
+        java.util.regex.Pattern pattern =
+                java.util.regex.Pattern.compile("https?://\\S+", java.util.regex.Pattern.CASE_INSENSITIVE);
+
+        String[] extensions = {
+                ".mp4", ".m4v", ".mov", ".webm",
+                ".mp3", ".m4a", ".aac", ".wav", ".ogg",
+                ".pdf", ".zip", ".rar", ".7z",
+                ".jpg", ".jpeg", ".png", ".gif", ".webp",
+                ".txt", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx"
+        };
+
+        for (MessageObject messageObject : incomingMessages) {
+            if (messageObject == null || messageObject.messageOwner == null
+                    || messageObject.messageOwner.out) {
+                continue;
+            }
+
+            String message = messageObject.messageOwner.message;
+            if (message == null || message.isEmpty()) {
+                continue;
+            }
+
+            java.util.regex.Matcher matcher = pattern.matcher(message);
+            int addedForMessage = 0;
+
+            while (matcher.find() && addedForMessage < 3) {
+                String url = matcher.group().replaceAll("[),.!?;:]+$", "");
+
+                try {
+                    Uri uri = Uri.parse(url);
+                    String scheme = uri.getScheme();
+                    String host = uri.getHost();
+
+                    if (!("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme))
+                            || host == null || host.isEmpty()) {
+                        continue;
+                    }
+
+                    String path = uri.getPath();
+                    String lowerPath = path == null ? "" : path.toLowerCase(java.util.Locale.US);
+                    boolean directFile = false;
+
+                    for (String extension : extensions) {
+                        if (lowerPath.endsWith(extension)) {
+                            directFile = true;
+                            break;
+                        }
+                    }
+
+                    String uniqueKey = "nexus_auto_download_done_"
+                            + dialog_id + "_" + messageObject.getId() + "_" + url.hashCode();
+
+                    if (prefs.contains(uniqueKey)) {
+                        continue;
+                    }
+
+                    if (directFile) {
+                        if (downloadManager == null) {
+                            continue;
+                        }
+
+                        String filename = path == null ? "" : new java.io.File(path).getName();
+                        if (filename.isEmpty()) {
+                            filename = "download_" + messageObject.getId();
+                        }
+
+                        filename = filename.replaceAll("[^a-zA-Z0-9._-]", "_");
+                        filename = "Nexusgram_" + messageObject.getId() + "_" + filename;
+
+                        android.app.DownloadManager.Request request =
+                                new android.app.DownloadManager.Request(uri);
+
+                        request.setTitle(filename);
+                        request.setDescription("Nexusgram • Chat Auto Download");
+                        request.setNotificationVisibility(
+                                android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                        request.setAllowedOverMetered(true);
+                        request.setAllowedOverRoaming(false);
+                        request.setDestinationInExternalFilesDir(
+                                appContext, android.os.Environment.DIRECTORY_DOWNLOADS, filename);
+
+                        long downloadId = downloadManager.enqueue(request);
+                        prefs.edit().putLong(uniqueKey, downloadId).apply();
+                    }
+
+                    addedForMessage++;
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            }
+        }
+    }
+
     @Override
     public void didReceivedNotification(int id, int account, final Object... args) {
+        if (id == NotificationCenter.didReceiveNewMessages) {
+            try {
+                long receivedDialogId = (Long) args[0];
+                if (receivedDialogId == dialog_id && chatMode != MODE_SCHEDULED
+                        && args.length > 2 && !((Boolean) args[2])) {
+                    @SuppressWarnings("unchecked")
+                    ArrayList<MessageObject> incomingMessages =
+                            (ArrayList<MessageObject>) args[1];
+                    nexusAutoDownloadDirectLinks(incomingMessages);
+                }
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+
         if (id == NotificationCenter.messagesDidLoad) {
             int guid = (Integer) args[10];
             if (guid != classGuid) {
@@ -23824,7 +23972,7 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
                                 options.add(OPTION_DECRYPT);
                                 icons.add(R.drawable.msg_permissions);
                             } else if (messageTextToTranslate != null && messageTextToTranslate.length() > 0 && !selectedObject.isAnimatedEmoji() && !selectedObject.isDice()) {
-                                items.add(LocaleController.getString("TranslateMessage", R.string.TranslateMessage));
+                                items.add("Instant Translate");
                                 options.add(OPTION_TRANSLATE);
                                 icons.add(R.drawable.msg_translate);
                             }
@@ -24149,7 +24297,7 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
                                 options.add(OPTION_DECRYPT);
                                 icons.add(R.drawable.msg_permissions);
                             } else if (messageTextToTranslate != null && messageTextToTranslate.length() > 0 && !selectedObject.isAnimatedEmoji() && !selectedObject.isDice()) {
-                                items.add(LocaleController.getString("TranslateMessage", R.string.TranslateMessage));
+                                items.add("Instant Translate");
                                 options.add(OPTION_TRANSLATE);
                                 icons.add(R.drawable.msg_translate);
                             }
