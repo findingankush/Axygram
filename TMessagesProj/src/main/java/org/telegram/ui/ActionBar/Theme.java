@@ -1656,12 +1656,14 @@ public class Theme {
             if (submenuBackground == 0) {
                 submenuBackground = getColor(key_actionBarDefaultSubmenuBackground);
             }
-            currentColors.put(key_actionBarDefaultSubmenuSeparator, Color.argb(
+            int submenuSeparator = Color.argb(
                 Color.alpha(submenuBackground),
                 Math.max(0, Color.red(submenuBackground) - 10),
                 Math.max(0, Color.green(submenuBackground) - 10),
                 Math.max(0, Color.blue(submenuBackground) - 10)
-            ));
+            );
+            currentColors.put(key_actionBarDefaultSubmenuSeparator,
+                ColorUtils.blendARGB(submenuSeparator, 0xff00c8ff, 0.12f));
 
             return !isMyMessagesGradientColorsNear;
         }
