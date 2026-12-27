@@ -2368,7 +2368,9 @@ public class Theme {
             if (isDark != UNKNOWN) {
                 return isDark == DARK;
             }
-            if ("Dark Blue".equals(name) || "Night".equals(name) || "Monet Dark".equals(name)) {
+            if ("Dark Blue".equals(name) || "Night".equals(name) || "Monet Dark".equals(name)
+                    || "Nexus Dark".equals(name) || "AMOLED Black".equals(name)
+                    || "Nexus Cyan".equals(name)) {
                 isDark = DARK;
             } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name)) {
                 isDark = LIGHT;
@@ -4453,6 +4455,25 @@ public class Theme {
         sortAccents(themeInfo);
         themes.add(themeInfo);
         themesDict.put("Night", themeInfo);
+
+        // Nexusgram custom themes
+        String[][] nexusThemes = {
+            {"Nexus Dark", "nexus_dark.attheme", "1"},
+            {"AMOLED Black", "amoled_black.attheme", "2"},
+            {"Nexus Cyan", "nexus_cyan.attheme", "3"}
+        };
+
+        for (String[] nexusTheme : nexusThemes) {
+            themeInfo = new ThemeInfo();
+            themeInfo.name = nexusTheme[0];
+            themeInfo.assetName = nexusTheme[1];
+            themeInfo.previewBackgroundColor = 0xff071426;
+            themeInfo.previewInColor = 0xff142a42;
+            themeInfo.previewOutColor = 0xff075477;
+            themeInfo.sortIndex = 8 + Integer.parseInt(nexusTheme[2]);
+            themes.add(themeInfo);
+            themesDict.put(themeInfo.name, themeInfo);
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             themeInfo = new ThemeInfo();
