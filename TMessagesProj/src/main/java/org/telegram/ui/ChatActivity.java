@@ -16020,7 +16020,24 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
                         if (obj.messageOwner.date == 0x7ffffffe) {
                             dateMsg.message = LocaleController.getString("MessageScheduledUntilOnline", R.string.MessageScheduledUntilOnline);
                         } else {
-                            dateMsg.message = LocaleController.formatString("MessageScheduledOn", R.string.MessageScheduledOn, LocaleController.formatDateChat(obj.messageOwner.date, true));
+                            Calendar scheduledCalendar = Calendar.getInstance();
+                            Calendar todayCalendar = Calendar.getInstance();
+                            scheduledCalendar.setTimeInMillis(((long) obj.messageOwner.date) * 1000);
+
+                            boolean sameDay = scheduledCalendar.get(Calendar.YEAR) == todayCalendar.get(Calendar.YEAR)
+                                    && scheduledCalendar.get(Calendar.DAY_OF_YEAR) == todayCalendar.get(Calendar.DAY_OF_YEAR);
+
+                            todayCalendar.add(Calendar.DAY_OF_YEAR, 1);
+                            boolean tomorrow = scheduledCalendar.get(Calendar.YEAR) == todayCalendar.get(Calendar.YEAR)
+                                    && scheduledCalendar.get(Calendar.DAY_OF_YEAR) == todayCalendar.get(Calendar.DAY_OF_YEAR);
+
+                            if (sameDay) {
+                                dateMsg.message = "Today";
+                            } else if (tomorrow) {
+                                dateMsg.message = "Tomorrow";
+                            } else {
+                                dateMsg.message = "Upcoming • " + LocaleController.formatDateChat(obj.messageOwner.date, true);
+                            }
                         }
                     } else {
                         dateMsg.message = LocaleController.formatDateChat(obj.messageOwner.date);
@@ -19712,7 +19729,24 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
                         if (obj.messageOwner.date == 0x7ffffffe) {
                             dateMsg.message = LocaleController.getString("MessageScheduledUntilOnline", R.string.MessageScheduledUntilOnline);
                         } else {
-                            dateMsg.message = LocaleController.formatString("MessageScheduledOn", R.string.MessageScheduledOn, LocaleController.formatDateChat(obj.messageOwner.date, true));
+                            Calendar scheduledCalendar = Calendar.getInstance();
+                            Calendar todayCalendar = Calendar.getInstance();
+                            scheduledCalendar.setTimeInMillis(((long) obj.messageOwner.date) * 1000);
+
+                            boolean sameDay = scheduledCalendar.get(Calendar.YEAR) == todayCalendar.get(Calendar.YEAR)
+                                    && scheduledCalendar.get(Calendar.DAY_OF_YEAR) == todayCalendar.get(Calendar.DAY_OF_YEAR);
+
+                            todayCalendar.add(Calendar.DAY_OF_YEAR, 1);
+                            boolean tomorrow = scheduledCalendar.get(Calendar.YEAR) == todayCalendar.get(Calendar.YEAR)
+                                    && scheduledCalendar.get(Calendar.DAY_OF_YEAR) == todayCalendar.get(Calendar.DAY_OF_YEAR);
+
+                            if (sameDay) {
+                                dateMsg.message = "Today";
+                            } else if (tomorrow) {
+                                dateMsg.message = "Tomorrow";
+                            } else {
+                                dateMsg.message = "Upcoming • " + LocaleController.formatDateChat(obj.messageOwner.date, true);
+                            }
                         }
                     } else {
                         dateMsg.message = LocaleController.formatDateChat(obj.messageOwner.date);
