@@ -1160,6 +1160,7 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
 
                     fingerprintImageView = new ImageView(getContext());
                     fingerprintImageView.setImageResource(R.drawable.ic_fp_40px);
+                    fingerprintImageView.setColorFilter(0xff00c8ff);
                     fingerprintImageView.setId(id_fingerprint_imageview);
                     relativeLayout.addView(fingerprintImageView, LayoutHelper.createRelative(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0, 20, 0, 0, RelativeLayout.ALIGN_PARENT_START, RelativeLayout.BELOW, id_fingerprint_textview));
 
