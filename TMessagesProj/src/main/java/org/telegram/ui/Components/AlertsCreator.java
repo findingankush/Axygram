@@ -3018,6 +3018,74 @@ public class AlertsCreator {
                 dayPicker.setValue(days);
             }
         }
+        // Nexus Scheduler quick presets
+        LinearLayout presetLayout = new LinearLayout(context);
+        presetLayout.setOrientation(LinearLayout.HORIZONTAL);
+        presetLayout.setGravity(Gravity.CENTER);
+        container.addView(presetLayout, LayoutHelper.createLinear(
+                LayoutHelper.MATCH_PARENT, 44, Gravity.CENTER, 16, 8, 16, 0));
+
+        String[] presetLabels = {"In 1 hour", "Tonight", "Tomorrow 9 AM"};
+
+        for (int i = 0; i < presetLabels.length; i++) {
+            final int preset = i;
+            TextView presetView = new TextView(context);
+            presetView.setText(presetLabels[i]);
+            presetView.setTextColor(0xff00c8ff);
+            presetView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
+            presetView.setGravity(Gravity.CENTER);
+            presetView.setSingleLine(true);
+            presetView.setBackground(Theme.createSelectorDrawable(
+                    datePickerColors.iconSelectorColor, 1));
+
+            presetLayout.addView(presetView, LayoutHelper.createLinear(
+                    0, 40, 1.0f, 0, 0, 3, 0, 3));
+
+            presetView.setOnClickListener(v -> {
+                Calendar now = Calendar.getInstance();
+                Calendar target = (Calendar) now.clone();
+
+                if (preset == 0) {
+                    target.add(Calendar.HOUR_OF_DAY, 1);
+                } else if (preset == 1) {
+                    target.set(Calendar.HOUR_OF_DAY, 20);
+                    target.set(Calendar.MINUTE, 0);
+                    target.set(Calendar.SECOND, 0);
+                    if (!target.after(now)) {
+                        target.add(Calendar.DAY_OF_YEAR, 1);
+                    }
+                } else {
+                    target.add(Calendar.DAY_OF_YEAR, 1);
+                    target.set(Calendar.HOUR_OF_DAY, 9);
+                    target.set(Calendar.MINUTE, 0);
+                    target.set(Calendar.SECOND, 0);
+                }
+
+                Calendar today = (Calendar) now.clone();
+                today.set(Calendar.HOUR_OF_DAY, 0);
+                today.set(Calendar.MINUTE, 0);
+                today.set(Calendar.SECOND, 0);
+                today.set(Calendar.MILLISECOND, 0);
+
+                Calendar targetDay = (Calendar) target.clone();
+                targetDay.set(Calendar.HOUR_OF_DAY, 0);
+                targetDay.set(Calendar.MINUTE, 0);
+                targetDay.set(Calendar.SECOND, 0);
+                targetDay.set(Calendar.MILLISECOND, 0);
+
+                int days = (int) ((targetDay.getTimeInMillis()
+                        - today.getTimeInMillis()) / 86400000L);
+
+                dayPicker.setValue(Math.max(0, days));
+                hourPicker.setValue(target.get(Calendar.HOUR_OF_DAY));
+                minutePicker.setValue(target.get(Calendar.MINUTE));
+
+                checkScheduleDate(buttonTextView, null,
+                        selfUserId == dialogId ? 1 : 0,
+                        dayPicker, hourPicker, minutePicker);
+            });
+        }
+
         final boolean[] canceled = {true};
 
         checkScheduleDate(buttonTextView, null, selfUserId == dialogId ? 1 : 0, dayPicker, hourPicker, minutePicker);
