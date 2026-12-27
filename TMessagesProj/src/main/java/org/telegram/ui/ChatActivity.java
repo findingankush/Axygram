@@ -14738,11 +14738,7 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
         } else if (UserObject.isReplyUser(currentUser)) {
             avatarContainer.setTitle(LocaleController.getString("RepliesTitle", R.string.RepliesTitle));
         } else if (chatMode == MODE_SCHEDULED) {
-            if (UserObject.isUserSelf(currentUser)) {
-                avatarContainer.setTitle(LocaleController.getString("Reminders", R.string.Reminders));
-            } else {
-                avatarContainer.setTitle(LocaleController.getString("ScheduledMessages", R.string.ScheduledMessages));
-            }
+            avatarContainer.setTitle("Nexus Scheduler");
         } else if (chatMode == MODE_PINNED) {
             avatarContainer.setTitle(LocaleController.formatPluralString("PinnedMessagesCount", getPinnedMessagesCount()));
         } else if (currentChat != null) {
@@ -25500,7 +25496,9 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
                     emptyView.setText(emptyMessage);
                     emptyView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
                     emptyView.setGravity(Gravity.CENTER);
-                    emptyView.setTextColor(getThemedColor(Theme.key_chat_serviceText));
+                    emptyView.setTextColor(chatMode == MODE_SCHEDULED
+                            ? 0xff00c8ff
+                            : getThemedColor(Theme.key_chat_serviceText));
                     emptyView.setBackground(Theme.createServiceDrawable(AndroidUtilities.dp(6), emptyView, contentView, getThemedPaint(Theme.key_paint_chatActionBackground)));
                     emptyView.setTypeface(AndroidUtilities.getTypeface("fonts/rmedium.ttf"));
                     emptyView.setPadding(AndroidUtilities.dp(10), AndroidUtilities.dp(2), AndroidUtilities.dp(10), AndroidUtilities.dp(3));
