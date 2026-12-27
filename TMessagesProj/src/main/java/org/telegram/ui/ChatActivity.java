@@ -2870,7 +2870,8 @@ public class ChatActivity extends BaseFragment implements NotificationCenter.Not
             actionBar.setTitleColor(getThemedColor(Theme.key_actionBarActionModeDefaultIcon));
             actionBar.setSubtitleColor(getThemedColor(Theme.key_actionBarActionModeDefaultIcon));
         }
-        actionBarBackgroundPaint.setColor(getThemedColor(Theme.key_actionBarDefault));
+        actionBarBackgroundPaint.setColor(androidx.core.graphics.ColorUtils.blendARGB(
+                getThemedColor(Theme.key_actionBarDefault), 0xff00c8ff, 0.06f));
 
         if (chatMessageCellsCache.isEmpty()) {
             for (int a = 0; a < 15; a++) {
