@@ -629,12 +629,60 @@ public class FiltersSetupActivity extends BaseFragment implements NotificationCe
                 ) {
                     showDialog(new LimitReachedBottomSheet(this, context, LimitReachedBottomSheet.TYPE_FOLDERS, currentAccount));
                 } else {
-                    presentFragment(new FilterCreateActivity());
+                    showSmartFolderPresets();
                 }
             }
         });
 
         return fragmentView;
+    }
+
+    private void showSmartFolderPresets() {
+        String[] presets = {
+            "Personal",
+            "Groups",
+            "Channels",
+            "Unread",
+            "Custom folder"
+        };
+
+        new AlertDialog.Builder(getParentActivity())
+            .setTitle("Smart Chat Folders")
+            .setItems(presets, (dialog, which) -> {
+                if (which == 4) {
+                    presentFragment(new FilterCreateActivity());
+                    return;
+                }
+
+                String name;
+                int flags;
+
+                switch (which) {
+                    case 0:
+                        name = "Personal";
+                        flags = MessagesController.DIALOG_FILTER_FLAG_CONTACTS
+                            | MessagesController.DIALOG_FILTER_FLAG_NON_CONTACTS;
+                        break;
+                    case 1:
+                        name = "Groups";
+                        flags = MessagesController.DIALOG_FILTER_FLAG_GROUPS;
+                        break;
+                    case 2:
+                        name = "Channels";
+                        flags = MessagesController.DIALOG_FILTER_FLAG_CHANNELS;
+                        break;
+                    case 3:
+                        name = "Unread";
+                        flags = MessagesController.DIALOG_FILTER_FLAG_ALL_CHATS
+                            | MessagesController.DIALOG_FILTER_FLAG_EXCLUDE_READ;
+                        break;
+                    default:
+                        return;
+                }
+
+                presentFragment(new FilterCreateActivity(name, flags));
+            })
+            .show();
     }
 
     public UndoView getUndoView() {

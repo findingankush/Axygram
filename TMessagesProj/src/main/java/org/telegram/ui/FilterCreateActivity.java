@@ -171,6 +171,13 @@ public class FilterCreateActivity extends BaseFragment {
         this(dialogFilter, null);
     }
 
+    public FilterCreateActivity(String presetName, int presetFlags) {
+        this(null, null);
+        newFilterName = presetName;
+        newFilterFlags = presetFlags;
+        nameChangedManually = true;
+    }
+
     public FilterCreateActivity(MessagesController.DialogFilter dialogFilter, ArrayList<Long> alwaysShow) {
         super();
         filter = dialogFilter;
